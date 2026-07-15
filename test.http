@@ -1,0 +1,10 @@
+### Tambah Produk Baru
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "kode_produk": "P002",
+    "nama": "Beras",
+    "harga": 12000,
+    "stok": 20
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OctoPos - Stok Opname</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/octo-style.css">
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    body { background:#E5E7EB; margin:0; height:100vh; display:flex; }
+    .stokopname-wrapper { display:flex; width:100%; height:100vh; padding:6px; gap:6px; box-sizing:border-box; }
+    .stokopname-main {
+      flex:1; background:#fff; border-radius:14px; padding:20px 24px;
+      overflow-y:auto;   /* halaman utama yang bisa di-scroll */
+      box-shadow:0 4px 12px rgba(0,0,0,0.04); display:flex; flex-direction:column;
+    }
+    .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+    .page-title { font-size:22px; font-weight:800; color:#1F2937; display:flex; align-items:center; gap:10px; }
+    .btn-primary {
+      background:#1769C6; color:#fff; border:none; padding:10px 20px; border-radius:10px;
+      font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; font-size:14px;
+      transition:0.2s; box-shadow:0 4px 12px rgba(23,105,198,0.3);
+    }
+    .btn-primary:hover { background:#0e5aa7; transform:translateY(-1px); }
+    .btn-outline {
+      background:#fff; color:#1769C6; border:1px solid #1769C6; padding:8px 16px; border-radius:10px;
+      font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:13px; transition:0.2s;
+    }
+    .btn-outline:hover { background:#F0F7FF; }
+    .toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
+    .search-box {
+      background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:8px 14px;
+      display:flex; align-items:center; gap:8px; flex:1; min-width:200px;
+    }
+    .search-box i { color:#94A3B8; font-size:13px; }
+    .search-box input { border:none; background:transparent; outline:none; width:100%; font-size:13px; }
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+    .stat-mini {
+      background:#F8FAFC; border-radius:14px; padding:16px; display:flex; align-items:center;
+      gap:12px; border:1px solid #E2E8F0;
+    }
+    .stat-mini .icon {
+      width:44px; height:44px; border-radius:12px; display:flex; align-items:center;
+      justify-content:center; font-size:20px;
+    }
+    .stat-mini .icon.blue { background:#E0E7FF; color:#1769C6; }
+    .stat-mini .icon.green { background:#D1FAE5; color:#065F46; }
+    .stat-mini .icon.orange { background:#FEF3C7; color:#92400E; }
+    .stat-mini .icon.red { background:#FEE2E2; color:#991B1B; }
+    .stat-mini .info { flex:1; }
+    .stat-mini .value { font-size:20px; font-weight:800; color:#1F2937; line-height:1; }
+    .stat-mini .label { font-size:12px; color:#64748B; margin-top:4px; }
+
+    .table-wrapper {
+      border-radius:14px; border:1px solid #EDF2F7; margin-bottom:16px;
+      min-height: 200px;   /* agar area input tidak terlalu kecil */
+    }
+    table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; white-space:nowrap; }
+    thead { position:sticky; top:0; z-index:5; }
+    th { background:#F8FAFC; padding:10px 14px; text-align:left; font-weight:600; color:#475569; border-bottom:1px solid #E2E8F0; font-size:12px; }
+    td { padding:8px 14px; border-bottom:1px solid #F1F5F9; color:#1F2937; }
+    tr:hover td { background:#F8FAFC; }
+    .stok-fisik-input {
+      width:80px; padding:6px 8px; border:1px solid #E2E8F0; border-radius:6px;
+      font-size:13px; text-align:center; font-family:'Montserrat',sans-serif;
+    }
+    .stok-fisik-input:focus { border-color:#1769C6; outline:none; box-shadow:0 0 0 2px rgba(23,105,198,0.1); }
+    .selisih-positif { background:#D1FAE5; color:#065F46; font-weight:600; padding:2px 6px; border-radius:4px; }
+    .selisih-negatif { background:#FEE2E2; color:#991B1B; font-weight:600; padding:2px 6px; border-radius:4px; }
+    .selisih-nol { color:#64748B; }
+
+    .section-title { font-size:16px; font-weight:700; color:#1F2937; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .riwayat-wrapper {
+      border-radius:12px; border:1px solid #EDF2F7;
+    }
+    .riwayat-wrapper table { font-size:12px; }
+    .riwayat-wrapper tr { cursor:pointer; }
+    .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#10B981; color:#fff; padding:12px 24px; border-radius:12px; font-weight:600; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+
+    /* Modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:2000; }
+    .modal-overlay.active { display:flex; }
+    .modal-box { background:#fff; border-radius:20px; padding:28px; width:420px; max-width:95%; box-shadow:0 20px 40px rgba(0,0,0,0.2); text-align:center; }
+    .modal-box h3 { margin-bottom:12px; font-size:18px; }
+    .modal-box p { font-size:14px; color:#475569; margin-bottom:20px; }
+    .modal-actions { display:flex; gap:10px; justify-content:center; }
+    .btn-cancel { background:#F1F5F9; color:#1F2937; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer; }
+    .btn-danger { background:#DC2626; color:#fff; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer; }
+
+    .sidebar-modern { overflow:visible; }
+    .sidebar-modern .nav-list { overflow-y:auto; flex:1; }
+
+    /* ========== SCROLLBAR MODERN (MINIMALIS) ========== */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      min-height: 30px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0,0,0,0.35);
+    }
+    ::-webkit-scrollbar-button {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="stokopname-wrapper">
+  <!-- Sidebar (tetap sama seperti sebelumnya) -->
+  <nav class="sidebar-modern" id="sidebar">
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+    </button>
+    <div class="sidebar-logo"><span class="sidebar-logo-text">O</span><span class="sidebar-logo-full">OctoPos</span></div>
+    <div class="nav-list">
+      <a href="/dashboard.html" class="nav-item"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+      <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+      <a href="/produk.html" class="nav-item"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+      <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+      <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+      <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+      <a href="/meja.html" class="nav-item"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+      <a href="/pelanggan.html" class="nav-item"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+      <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+      <a href="/pembelian.html" class="nav-item"><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+      <a href="/stokopname.html" class="nav-item active"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+      <a href="/ppob.html" class="nav-item"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+      <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+    </div>
+    <div class="sidebar-bottom"><button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button></div>
+  </nav>
+
+  <main class="stokopname-main">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-clipboard-check" style="color:#1769C6;"></i> Stok Opname</div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-outline" id="btnIsiSemua"><i class="fas fa-copy"></i> Isi Stok Sistem</button>
+        <button class="btn-outline" id="btnReset"><i class="fas fa-undo"></i> Reset</button>
+        <button class="btn-primary" id="btnSimpanOpname"><i class="fas fa-save"></i> Simpan Opname</button>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="toolbar">
+      <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchOpname" placeholder="Cari produk..."></div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Nama Produk</th><th>Stok Sistem</th><th>Stok Fisik</th><th>Selisih</th></tr></thead>
+        <tbody id="opnameBody"></tbody>
+      </table>
+    </div>
+    <div class="section-title"><i class="fas fa-history"></i> Riwayat Opname <span style="font-weight:400; font-size:12px; color:#64748B;">(klik untuk detail)</span></div>
+    <div class="riwayat-wrapper">
+      <table>
+        <thead><tr><th>Tgl</th><th>Waktu</th><th>Item Berubah</th><th>Detail</th></tr></thead>
+        <tbody id="riwayatBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Konfirmasi & Detail tetap sama -->
+<div class="modal-overlay" id="modalKonfirmasi">
+  <div class="modal-box">
+    <h3><i class="fas fa-exclamation-triangle" style="color:#DC2626;"></i> Konfirmasi Simpan</h3>
+    <p id="konfirmasiMsg">Anda akan menyimpan opname ini. Stok sistem akan diperbarui sesuai stok fisik.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="btnBatalOpname">Batal</button>
+      <button class="btn-danger" id="btnKonfirmasiOpname">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalDetail">
+  <div class="modal-box" style="width:480px; text-align:left;">
+    <h3><i class="fas fa-history"></i> Detail Opname</h3>
+    <div id="detailOpnameContent" style="font-size:14px; max-height:300px; overflow-y:auto;"></div>
+    <button class="btn-cancel" id="btnTutupDetail" style="margin-top:16px; width:100%;">Tutup</button>
+  </div>
+</div>
+
+<script src="stokopname.js"></script>
+</body>
+</html>

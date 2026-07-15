@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OctoPos - Stok Barang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/octo-style.css">
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    .produk-layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      background: #E5E7EB;
+      padding: 6px;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+    .produk-main {
+      flex: 1;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px 28px 0 28px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .produk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .produk-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1F2937;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .produk-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      background: #F8FAFC;
+      border-radius: 30px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 180px;
+      border: 1px solid #E2E8F0;
+    }
+    .search-box i { color: #94A3B8; font-size: 14px; }
+    .search-box input {
+      background: transparent; border: none; outline: none;
+      width: 100%; font-size: 13px; color: #1F2937;
+    }
+    .search-box input::placeholder { color: #94A3B8; }
+    .filter-select {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1F2937;
+      cursor: pointer;
+      outline: none;
+    }
+    .btn-tambah-produk {
+      background: #1769C6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .btn-tambah-produk:hover { background: #0e5aa7; }
+
+    /* Kartu statistik */
+    .stat-cards {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      flex: 1;
+      background: #1769C6;
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card.warning { background: #F59E0B; }
+    .stat-card.danger { background: #DC2626; }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,0.2); display: flex;
+      align-items: center; justify-content: center; font-size: 22px;
+    }
+    .stat-info h4 {
+      margin: 0 0 2px 0; font-size: 12px; font-weight: 600; opacity: 0.9;
+    }
+    .stat-info p {
+      margin: 0; font-size: 24px; font-weight: 800; line-height: 1;
+    }
+
+    .table-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid #EDF2F7;
+      background: white;
+    }
+    .table-wrapper::-webkit-scrollbar { width: 4px; }
+    .table-wrapper::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+
+    .produk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .produk-table thead { position: sticky; top: 0; z-index: 2; }
+    .produk-table th {
+      background: #F8FAFC;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #475569;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .produk-table th:hover { color: #1769C6; }
+    .produk-table th i { margin-left: 4px; font-size: 10px; color: #94A3B8; }
+    .produk-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1F2937;
+      vertical-align: middle;
+    }
+    .produk-table tbody tr { transition: background 0.15s; }
+    .produk-table tbody tr:hover { background: #F8FAFC; }
+    .produk-table tbody tr:hover .aksi-cell .btn-aksi {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .img-thumb {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: #F1F5F9; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; color: #94A3B8; font-size: 14px;
+    }
+    .img-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .kode-sku {
+      font-weight: 600; color: #64748B; font-size: 12px;
+      background: #F1F5F9; padding: 2px 8px; border-radius: 4px;
+    }
+    .nama-produk { font-weight: 600; color: #1F2937; display: block; }
+
+    .badge-kategori {
+      background: #EFF6FF; color: #1769C6; padding: 2px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+
+    .stok-cell { display: flex; align-items: center; gap: 6px; }
+    .stok-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .stok-aman .stok-dot { background: #10B981; }
+    .stok-menipis .stok-dot { background: #F59E0B; }
+    .stok-habis .stok-dot { background: #DC2626; }
+    .stok-aman span { color: #10B981; font-weight: 600; }
+    .stok-menipis span { color: #F59E0B; font-weight: 600; }
+    .stok-habis span { color: #DC2626; font-weight: 600; }
+
+    .aksi-cell { display: flex; gap: 6px; }
+    .btn-aksi {
+      width: 30px; height: 30px; border-radius: 8px; border: none;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; transition: 0.2s; background: #F1F5F9; color: #475569;
+      opacity: 0; transform: translateX(8px);
+    }
+    .btn-aksi:hover { background: #1769C6; color: white; }
+    .btn-aksi.hapus:hover { background: #DC2626; }
+
+    .empty-row td { text-align: center; padding: 40px; color: #94A3B8; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      display: none; align-items: center; justify-content: center; z-index: 9999;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: white; border-radius: 20px; padding: 28px;
+      width: 480px; max-width: 95%; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h2 { margin-bottom: 20px; color: #1F2937; font-size: 20px; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .full-width { grid-column: span 2; }
+    .form-group { margin-bottom: 0; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #1769C6; box-shadow: 0 0 0 3px rgba(23,105,198,0.1);
+    }
+    .preview-img {
+      width: 100%; height: 120px; background: #F8FAFC; border: 2px dashed #CBD5E1;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #94A3B8; overflow: hidden; margin-top: 4px;
+    }
+    .preview-img img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-simpan {
+      background: #1769C6; color: white; border: none; padding: 12px 20px;
+      border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%;
+      font-size: 14px; margin-top: 20px; transition: 0.2s;
+    }
+    .btn-simpan:hover { background: #0e5aa7; }
+    .btn-simpan:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .modal-confirm-box {
+      background: white; border-radius: 16px; padding: 24px; width: 360px;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-confirm-box h3 { margin-bottom: 12px; font-size: 18px; }
+    .modal-confirm-box p { font-size: 14px; color: #64748B; margin-bottom: 20px; }
+    .confirm-actions { display: flex; gap: 12px; justify-content: center; }
+    .btn-cancel, .btn-delete {
+      padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-cancel { background: #F1F5F9; color: #1F2937; }
+    .btn-delete { background: #DC2626; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="produk-layout">
+  <nav class="sidebar-modern" id="sidebar">
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="9" y1="3" x2="9" y2="21"></line>
+      </svg>
+    </button>
+    <div class="sidebar-logo">
+      <span class="sidebar-logo-text">O</span>
+      <span class="sidebar-logo-full">OctoPos</span>
+    </div>
+    <div class="nav-list">
+      <a href="/dashboard.html" class="nav-item"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+      <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+      <a href="/produk.html" class="nav-item active"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+      <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+      <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+      <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+      <a href="/meja.html" class="nav-item"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+      <a href="/pelanggan.html" class="nav-item"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+      <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+      <a href="/pembelian.html" class="nav-item"><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+      <a href="/stokopname.html" class="nav-item"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+      <a href="/ppob.html" class="nav-item"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+      <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+    </div>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button>
+    </div>
+  </nav>
+
+  <main class="produk-main">
+    <div class="produk-header">
+      <h2><i class="fas fa-box-open" style="color:#1769C6;"></i> Stok Barang</h2>
+      <div class="produk-tools">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari produk...">
+        </div>
+        <select id="filterKategori" class="filter-select">
+          <option value="">Semua Kategori</option>
+          <option value="makanan">Makanan</option>
+          <option value="minuman">Minuman</option>
+          <option value="snack">Snack</option>
+          <option value="rokok">Rokok</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+        <button class="btn-tambah-produk" id="btnTambahProduk">
+          <i class="fas fa-plus"></i> Tambah Produk
+        </button>
+      </div>
+    </div>
+
+    <!-- Kartu Statistik -->
+    <div class="stat-cards">
+      <div class="stat-card" id="statTotal">
+        <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+        <div class="stat-info">
+          <h4>Total Produk</h4>
+          <p id="totalProdukCount">0</p>
+        </div>
+      </div>
+      <div class="stat-card warning" id="statMenipis">
+        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+          <h4>Stok Menipis</h4>
+          <p id="stokMenipisCount">0</p>
+        </div>
+      </div>
+      <div class="stat-card danger" id="statHabis">
+        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+        <div class="stat-info">
+          <h4>Stok Habis</h4>
+          <p id="stokHabisCount">0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="produk-table" id="produkTable">
+        <thead>
+          <tr>
+            <th style="width:48px;"></th>
+            <th style="width:100px;" data-sort="kode_produk">Kode <i class="fas fa-sort"></i></th>
+            <th data-sort="nama">Nama Produk <i class="fas fa-sort"></i></th>
+            <th data-sort="kategori">Kategori <i class="fas fa-sort"></i></th>
+            <th data-sort="harga">Harga <i class="fas fa-sort"></i></th>
+            <th data-sort="stok">Stok <i class="fas fa-sort"></i></th>
+            <th style="width:80px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="produkTbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Tambah/Edit -->
+<div class="modal-overlay" id="modalProduk">
+  <div class="modal-box">
+    <h2 id="modalTitle"><i class="fas fa-box-open"></i> Tambah Produk</h2>
+    <form id="formProduk">
+      <input type="hidden" id="produkId">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Kode Produk</label>
+          <input id="kodeProduk" placeholder="cth: BRG001" required>
+        </div>
+        <div class="form-group">
+          <label>Nama Produk</label>
+          <input id="namaProduk" placeholder="Nama produk" required>
+        </div>
+        <div class="form-group">
+          <label>Harga (Rp)</label>
+          <input type="number" id="hargaProduk" placeholder="0" required>
+        </div>
+        <div class="form-group">
+          <label>Stok</label>
+          <input type="number" id="stokProduk" placeholder="0" required>
+        </div>
+        <div class="form-group full-width">
+          <label>Kategori</label>
+          <select id="kategoriProduk">
+            <option value="makanan">Makanan</option>
+            <option value="minuman">Minuman</option>
+            <option value="snack">Snack</option>
+            <option value="rokok">Rokok</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label>Item Tambahan <small style="color:#64748B;">(opsional)</small></label>
+          <div id="itemTambahanContainer"></div>
+          <button type="button" id="btnAddItemTambahan" style="margin-top:8px;padding:6px 14px;border-radius:20px;border:1px solid #1769C6;background:white;color:#1769C6;font-weight:600;font-size:12px;cursor:pointer;">
+            <i class="fas fa-plus"></i> Tambah Item
+          </button>
+        </div>
+        <div class="form-group full-width">
+          <label>Gambar Produk</label>
+          <input type="file" id="inputGambar" accept="image/*" style="display:none;">
+          <div class="preview-img" id="previewContainer">
+            <i class="fas fa-camera"></i>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-simpan" id="btnSimpan">Simpan Produk</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal-overlay" id="modalHapus">
+  <div class="modal-confirm-box">
+    <h3>Hapus Produk?</h3>
+    <p id="hapusProdukNama">Anda yakin ingin menghapus produk ini?</p>
+    <div class="confirm-actions">
+      <button class="btn-cancel" id="btnCancelHapus">Batal</button>
+      <button class="btn-delete" id="btnConfirmHapus">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script src="produk.js"></script>
+</body>
+</html>

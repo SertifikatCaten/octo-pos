@@ -1,0 +1,314 @@
+[2026-06-27T11:23:20.209Z] POST /api/products - syntax error at or near "$1"
+error: syntax error at or near "$1"
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:50:56.752Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:16.004Z] GET /api/reports/dashboard - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:18.695Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:21.459Z] GET /api/reports/dashboard - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:26.723Z] GET /api/reports/dashboard - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:28.414Z] GET /api/reports/dashboard - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:29.516Z] GET /api/reports/dashboard - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:30.373Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:33.082Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:33.650Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:33.854Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:33.995Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:52:34.190Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:00.710Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:01.439Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:01.794Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:01.988Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:02.158Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:02.339Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:05.287Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:14.250Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:15.154Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:15.400Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:15.583Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:28.083Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:28.450Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:28.632Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-28T08:53:28.800Z] GET /api/products - Unknown error
+AggregateError [ECONNREFUSED]: 
+    at D:\Project\pos-saas\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+---
+[2026-06-29T04:41:14.086Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:41:14.912Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:41:15.094Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:41:15.288Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:41:15.458Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:41:49.527Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:42:02.063Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:42:02.537Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T04:42:05.500Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T05:31:06.033Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T05:31:10.694Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T05:31:45.032Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---
+[2026-06-29T05:31:55.609Z] POST /api/products - request entity too large
+PayloadTooLargeError: request entity too large
+    at readStream (D:\Project\pos-saas\node_modules\raw-body\index.js:163:17)
+    at getRawBody (D:\Project\pos-saas\node_modules\raw-body\index.js:116:12)
+    at read (D:\Project\pos-saas\node_modules\body-parser\lib\read.js:79:3)
+    at jsonParser (D:\Project\pos-saas\node_modules\body-parser\lib\types\json.js:138:5)
+    at Layer.handle [as handle_request] (D:\Project\pos-saas\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (D:\Project\pos-saas\node_modules\express\lib\router\index.js:328:13)
+    at D:\Project\pos-saas\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (D:\Project\pos-saas\node_modules\express\lib\router\index.js:346:12)
+    at next (D:\Project\pos-saas\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (D:\Project\pos-saas\node_modules\helmet\index.cjs:531:6)
+---

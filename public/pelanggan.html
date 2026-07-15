@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OctoPos - Pelanggan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/octo-style.css">
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    body { background:#E5E7EB; margin:0; height:100vh; display:flex; }
+    .pelanggan-wrapper { display:flex; width:100%; height:100vh; padding:6px; gap:6px; box-sizing:border-box; }
+    .pelanggan-main {
+      flex:1; background:#fff; border-radius:14px; padding:28px 32px; overflow-y:auto;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04); display:flex; flex-direction:column;
+    }
+    .page-title { font-size:24px; font-weight:800; color:#1F2937; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; }
+    .page-title h2 { font-size:24px; margin:0; display:flex; align-items:center; gap:10px; }
+    .btn-primary {
+      background:#1769C6; color:#fff; border:none; padding:10px 20px; border-radius:10px;
+      font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; font-size:14px;
+      transition:0.2s; box-shadow:0 4px 12px rgba(23,105,198,0.3);
+    }
+    .btn-primary:hover { background:#0e5aa7; transform:translateY(-1px); box-shadow:0 6px 16px rgba(23,105,198,0.4); }
+    .toolbar { display:flex; gap:12px; margin-bottom:24px; align-items:center; }
+    .search-box {
+      background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:10px 16px;
+      display:flex; align-items:center; gap:8px; flex:1; transition:0.2s;
+    }
+    .search-box:focus-within { border-color:#1769C6; box-shadow:0 0 0 3px rgba(23,105,198,0.1); }
+    .search-box i { color:#94A3B8; }
+    .search-box input { border:none; background:transparent; outline:none; width:100%; font-size:14px; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+    .stat-mini {
+      background:#F8FAFC; border-radius:16px; padding:20px; display:flex; align-items:center;
+      gap:16px; border:1px solid #E2E8F0;
+    }
+    .stat-mini .icon {
+      width:48px; height:48px; border-radius:14px; display:flex; align-items:center;
+      justify-content:center; font-size:22px;
+    }
+    .stat-mini .icon.blue { background:#E0E7FF; color:#1769C6; }
+    .stat-mini .icon.green { background:#D1FAE5; color:#065F46; }
+    .stat-mini .icon.red { background:#FEE2E2; color:#991B1B; }
+    .stat-mini .info { flex:1; }
+    .stat-mini .value { font-size:22px; font-weight:800; color:#1F2937; line-height:1; }
+    .stat-mini .label { font-size:13px; color:#64748B; margin-top:4px; }
+
+    /* ========== TABEL DENGAN HEADER STICKY & BODY SCROLL ========== */
+    .table-wrapper {
+      flex:1;                    /* biar tabel memenuhi sisa tinggi */
+      overflow-y: auto;          /* scroll vertikal hanya pada body tabel */
+      border-radius:14px;
+      border:1px solid #EDF2F7;
+    }
+    table {
+      width:100%;
+      border-collapse: separate;  /* penting agar sticky berfungsi */
+      border-spacing:0;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    th {
+      background:#F8FAFC;
+      padding:12px 16px;
+      text-align:left;
+      font-weight:600;
+      color:#475569;
+      border-bottom:1px solid #E2E8F0;
+      font-size:12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* sedikit bayangan agar terpisah */
+    }
+    td { padding:10px 16px; border-bottom:1px solid #F1F5F9; color:#1F2937; }
+    tr:hover td { background:#F8FAFC; cursor:pointer; }
+    .avatar-cell { display:flex; align-items:center; gap:10px; }
+    .avatar-mini {
+      width:36px; height:36px; border-radius:10px; display:flex; align-items:center;
+      justify-content:center; font-weight:700; font-size:15px; color:#fff;
+      background:linear-gradient(135deg, #1769C6, #38BDF8); flex-shrink:0;
+    }
+    .badge-hutang { background:#FEE2E2; color:#991B1B; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600; }
+    .badge-poin { background:#E0E7FF; color:#1769C6; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600; }
+    .aksi-btn { background:none; border:none; cursor:pointer; font-size:14px; padding:4px 8px; border-radius:6px; color:#475569; }
+    .aksi-btn:hover { background:#F1F5F9; color:#1769C6; }
+    .aksi-btn.danger:hover { background:#FEE2E2; color:#DC2626; }
+
+    /* Slide Panel */
+    .slide-panel {
+      position:fixed; top:0; right:-500px; width:480px; height:100vh; background:#fff;
+      box-shadow:-10px 0 30px rgba(0,0,0,0.1); transition:right 0.3s ease; z-index:1000;
+      display:flex; flex-direction:column; overflow-y:auto;
+    }
+    .slide-panel.active { right:0; }
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:999; display:none; }
+    .overlay.active { display:block; }
+    .panel-header {
+      padding:28px 28px 20px; display:flex; align-items:center; gap:16px;
+      border-bottom:1px solid #F1F5F9;
+    }
+    .panel-header .avatar-lg {
+      width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg, #1769C6, #38BDF8);
+      color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700;
+    }
+    .panel-header h3 { margin:0; font-size:18px; }
+    .panel-header .phone { font-size:13px; color:#64748B; }
+    .btn-close { margin-left:auto; background:none; border:none; font-size:24px; cursor:pointer; color:#64748B; }
+    .panel-body { padding:20px 28px; flex:1; }
+    .detail-card { background:#F8FAFC; border-radius:14px; padding:18px; margin-bottom:16px; }
+    .detail-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:14px; }
+    .detail-row .label { color:#64748B; }
+    .detail-row .value { font-weight:600; color:#1F2937; }
+    .mini-table { width:100%; font-size:13px; border-collapse:collapse; }
+    .mini-table td { padding:6px 0; border-bottom:1px solid #F1F5F9; }
+
+    /* Modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.4); display:none; align-items:center; justify-content:center; z-index:2000; }
+    .modal-overlay.active { display:flex; }
+    .modal-box { background:#fff; border-radius:24px; padding:32px; width:460px; max-width:95%; box-shadow:0 20px 40px rgba(0,0,0,0.2); }
+    .modal-box h2 { margin:0 0 24px; font-size:20px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#475569; }
+    .form-group input, .form-group textarea {
+      width:100%; padding:12px 14px; border:1px solid #E2E8F0; border-radius:12px;
+      font-size:14px; font-family:'Montserrat',sans-serif; transition:0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color:#1769C6; box-shadow:0 0 0 3px rgba(23,105,198,0.1); outline:none; }
+    .btn-simpan { background:#1769C6; color:#fff; border:none; padding:12px; border-radius:12px; width:100%; font-weight:600; cursor:pointer; font-size:14px; }
+    .btn-simpan:hover { background:#0e5aa7; }
+    .btn-cancel { background:#F1F5F9; color:#1F2937; border:none; padding:12px; border-radius:12px; width:100%; margin-top:8px; font-weight:600; cursor:pointer; }
+
+    /* Sidebar */
+    .sidebar-modern { overflow: visible; }
+    .sidebar-modern .nav-list { overflow-y: auto; flex: 1; }
+  </style>
+</head>
+<body>
+<div class="pelanggan-wrapper">
+  <nav class="sidebar-modern" id="sidebar">
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+    </button>
+    <div class="sidebar-logo">
+      <span class="sidebar-logo-text">O</span>
+      <span class="sidebar-logo-full">OctoPos</span>
+    </div>
+    <div class="nav-list">
+      <a href="/dashboard.html" class="nav-item"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+      <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+      <a href="/produk.html" class="nav-item"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+      <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+      <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+      <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+      <a href="/meja.html" class="nav-item"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+      <a href="/pelanggan.html" class="nav-item active"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+      <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+      <a href="/pembelian.html" class="nav-item"><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+      <a href="/stokopname.html" class="nav-item"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+      <a href="/ppob.html" class="nav-item"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+      <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+    </div>
+    <div class="sidebar-bottom"><button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button></div>
+  </nav>
+
+  <main class="pelanggan-main">
+    <div class="page-title">
+      <h2><i class="fas fa-users" style="color:#1769C6;"></i> Pelanggan</h2>
+      <button class="btn-primary" id="btnTambah"><i class="fas fa-plus"></i> Tambah</button>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="toolbar">
+      <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchPelanggan" placeholder="Cari nama atau telepon..."></div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Nama</th><th>Telepon</th><th>Alamat</th><th>Total Belanja</th><th>Hutang</th><th>Poin</th><th></th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="slide-panel" id="panelDetail">
+  <div class="panel-header" id="panelHeader"></div>
+  <div class="panel-body" id="panelBody"></div>
+</div>
+
+<div class="modal-overlay" id="modalPelanggan">
+  <div class="modal-box">
+    <h2 id="modalTitle">Tambah Pelanggan</h2>
+    <input type="hidden" id="editId">
+    <div class="form-group"><label>Nama</label><input id="inpNama" placeholder="Nama lengkap"></div>
+    <div class="form-group"><label>Telepon</label><input id="inpTelepon" placeholder="08xxxxxx"></div>
+    <div class="form-group"><label>Email</label><input id="inpEmail" placeholder="email@domain.com"></div>
+    <div class="form-group"><label>Alamat</label><textarea id="inpAlamat" rows="2" placeholder="Alamat lengkap"></textarea></div>
+    <button class="btn-simpan" id="btnSimpan">Simpan</button>
+    <button class="btn-cancel" id="btnCancel">Batal</button>
+  </div>
+</div>
+
+<script src="pelanggan.js"></script>
+</body>
+</html>

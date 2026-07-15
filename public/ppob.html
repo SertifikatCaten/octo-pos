@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OctoPos - PPOB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/octo-style.css">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        body { background:#E5E7EB; margin:0; height:100vh; display:flex; }
+        .ppob-wrapper { display:flex; width:100%; height:100vh; padding:6px; gap:6px; box-sizing:border-box; }
+        .ppob-main {
+            flex:1; background:#fff; border-radius:14px; padding:20px 24px; overflow-y:auto;
+            box-shadow:0 4px 12px rgba(0,0,0,0.04);
+        }
+        .ppob-container { max-width:1100px; margin:0 auto; }
+        .ppob-header {
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+            margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #E5E7EB;
+        }
+        .ppob-title h2 { font-size:24px; font-weight:700; color:#1F2937; margin-bottom:4px; }
+        .ppob-title p { font-size:13px; color:#6B7280; }
+        .saldo-card {
+            background:#1769C6; border-radius:14px; padding:14px 22px; color:#fff;
+            display:flex; align-items:center; gap:18px; box-shadow:0 4px 12px rgba(23,105,198,0.3);
+        }
+        .saldo-text { display:flex; flex-direction:column; }
+        .saldo-text small { font-size:11px; opacity:0.9; }
+        .saldo-text h3 { font-size:20px; font-weight:700; }
+        .btn-topup {
+            background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.4);
+            padding:8px 16px; border-radius:30px; font-size:13px; font-weight:500; cursor:pointer; transition:0.3s;
+        }
+        .btn-topup:hover { background:#fff; color:#1769C6; }
+
+        .section-label { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+        .section-label h3 { font-size:18px; font-weight:600; color:#1F2937; }
+        .section-label span { font-size:14px; color:#1769C6; font-weight:500; cursor:pointer; }
+
+        .promo-banner {
+            width:100%; background:linear-gradient(145deg, #0a3a8a 0%, #1769C6 40%, #5a9ce6 100%);
+            border-radius:16px; padding:20px 28px; margin-bottom:24px; min-height:120px;
+            display:flex; align-items:center; justify-content:space-between; gap:24px;
+            box-shadow:0 8px 20px rgba(23,105,198,0.2); position:relative; overflow:hidden;
+            cursor:pointer; transition:0.3s;
+        }
+        .promo-banner:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(23,105,198,0.3); }
+        .promo-banner::before {
+            content:''; position:absolute; right:-50px; top:-40px; width:200px; height:200px;
+            background:rgba(255,255,255,0.06); border-radius:50%;
+        }
+        .promo-banner::after {
+            content:''; position:absolute; left:-40px; bottom:-50px; width:180px; height:180px;
+            background:rgba(255,255,255,0.05); border-radius:50%;
+        }
+        .promo-banner .text-content { position:relative; z-index:2; color:#fff; max-width:450px; display:flex; flex-direction:column; gap:6px; }
+        .promo-banner .text-content h4 { font-size:22px; font-weight:800; letter-spacing:-0.3px; line-height:1.2; }
+        .promo-banner .text-content p { font-size:13px; opacity:0.9; font-weight:400; line-height:1.4; }
+        .banner-right { position:relative; z-index:2; display:flex; flex-direction:column; align-items:flex-end; gap:16px; }
+        .promo-banner .banner-action {
+            background:#fff; color:#0a3a8a; border:none; padding:10px 24px; border-radius:30px;
+            font-weight:700; font-size:13px; cursor:pointer; transition:0.2s; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+        .promo-banner .banner-action:hover { background:#f0f4ff; transform:translateY(-1px); }
+        .promo-banner .banner-illustration {
+            font-size:50px; color:rgba(255,255,255,0.9); background:rgba(255,255,255,0.12);
+            width:80px; height:80px; display:flex; align-items:center; justify-content:center;
+            border-radius:50%; box-shadow:0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .service-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:16px; margin-bottom:28px; }
+        .service-card {
+            background:#fff; border:1px solid #E5E7EB; border-radius:16px; padding:20px 10px;
+            display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer;
+            transition:0.3s; position:relative;
+        }
+        .service-card:hover { transform:translateY(-6px); box-shadow:0 12px 24px rgba(0,0,0,0.06); border-color:#1769C6; }
+        .service-icon {
+            width:56px; height:56px; background:#1769C6; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px; margin-bottom:12px; transition:0.3s;
+        }
+        .service-card:hover .service-icon { background:#0e5aa7; transform:scale(1.05); }
+        .service-name { font-weight:600; font-size:14px; color:#1F2937; margin-bottom:4px; }
+        .service-desc { font-size:12px; color:#6B7280; }
+
+        .mini-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:12px; margin-bottom:24px; }
+        .mini-card {
+            background:#F9FAFB; border-radius:12px; padding:14px 8px; display:flex; flex-direction:column;
+            align-items:center; cursor:pointer; transition:0.2s;
+        }
+        .mini-card:hover { background:#E5E7EB; }
+        .mini-card i { font-size:22px; color:#1769C6; margin-bottom:6px; }
+        .mini-card span { font-size:12px; font-weight:500; color:#374151; }
+
+        .ppob-footer { display:flex; gap:12px; margin-top:auto; padding-top:12px; border-top:1px solid #E5E7EB; }
+        .btn-riwayat {
+            padding:12px 24px; border:1px solid #E5E7EB; border-radius:30px; background:transparent;
+            font-weight:500; color:#374151; cursor:pointer; transition:0.2s;
+        }
+        .btn-riwayat:hover { background:#F3F4F6; }
+        .btn-bayar { flex:1; padding:12px 24px; border:none; border-radius:30px; background:#1769C6; color:#fff; font-weight:600; cursor:pointer; transition:0.2s; }
+        .btn-bayar:hover { background:#0e5aa7; }
+
+        /* Modal transaksi */
+        .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:2000; }
+        .modal-overlay.active { display:flex; }
+        .modal-box {
+            background:#fff; border-radius:24px; padding:28px; width:440px; max-width:95%;
+            box-shadow:0 20px 40px rgba(0,0,0,0.2); text-align:center;
+        }
+        .modal-box h3 { margin-bottom:12px; font-size:18px; }
+        .modal-box p { font-size:14px; color:#475569; margin-bottom:20px; }
+        .modal-actions { display:flex; gap:10px; justify-content:center; }
+        .btn-cancel { background:#F1F5F9; color:#1F2937; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer; }
+        .btn-danger { background:#DC2626; color:#fff; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer; }
+        .btn-success { background:#10B981; color:#fff; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer; }
+        .struk-detail { text-align:left; background:#F8FAFC; border-radius:12px; padding:16px; margin:16px 0; font-size:13px; }
+        .struk-detail .row { display:flex; justify-content:space-between; margin-bottom:6px; }
+
+        .nominal-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(90px,1fr)); gap:8px; margin:12px 0; }
+        .nominal-btn {
+            padding:12px 6px; border:1px solid #E2E8F0; border-radius:10px; background:#fff;
+            text-align:center; font-weight:600; font-size:12px; cursor:pointer; transition:0.2s;
+        }
+        .nominal-btn:hover { border-color:#1769C6; background:#F0F7FF; color:#1769C6; }
+        .nominal-btn.active { border-color:#1769C6; background:#1769C6; color:#fff; }
+
+        .sidebar-modern { overflow:visible; }
+        .sidebar-modern .nav-list { overflow-y:auto; flex:1; }
+        .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#10B981; color:#fff; padding:12px 24px; border-radius:12px; font-weight:600; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+
+        @media (max-width:768px) {
+            .promo-banner { flex-direction:column; align-items:flex-start; min-height:auto; padding:16px 20px; gap:12px; }
+            .promo-banner .text-content h4 { font-size:20px; }
+            .promo-banner .banner-illustration { width:60px; height:60px; font-size:40px; }
+            .banner-right { align-items:flex-start; width:100%; }
+            .promo-banner .banner-action { width:100%; text-align:center; }
+        }
+    </style>
+</head>
+<body>
+<div class="ppob-wrapper">
+    <nav class="sidebar-modern" id="sidebar">
+        <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+        <div class="sidebar-logo"><span class="sidebar-logo-text">O</span><span class="sidebar-logo-full">OctoPos</span></div>
+        <div class="nav-list">
+            <a href="/dashboard.html" class="nav-item"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+            <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+            <a href="/produk.html" class="nav-item"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+            <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+            <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+            <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+            <a href="/meja.html" class="nav-item"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+            <a href="/pelanggan.html" class="nav-item"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+            <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+            <a href="/pembelian.html" class="nav-item"><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+            <a href="/stokopname.html" class="nav-item"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+            <a href="/ppob.html" class="nav-item active"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+            <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+        </div>
+        <div class="sidebar-bottom"><button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button></div>
+    </nav>
+
+    <main class="ppob-main">
+        <div class="ppob-container">
+            <div class="ppob-header">
+                <div class="ppob-title">
+                    <h2><i class="fas fa-bolt" style="color:#1769C6;"></i> Layanan PPOB</h2>
+                    <p>Bayar tagihan & beli pulsa di sini.</p>
+                </div>
+                <div class="saldo-card">
+                    <div class="saldo-text">
+                        <small>Saldo PPOB Anda</small>
+                        <h3 id="saldoDisplay">Rp 0</h3>
+                    </div>
+                    <button class="btn-topup" id="btnTopUp"><i class="fas fa-plus-circle"></i> Top Up</button>
+                </div>
+            </div>
+
+            <div class="section-label">
+                <h3>Produk Unggulan</h3>
+                <span onclick="alert('Lihat semua layanan')">Lihat Semua</span>
+            </div>
+
+            <div class="promo-banner" id="promoBanner">
+                <div class="text-content">
+                    <h4>Promo Spesial!</h4>
+                    <p>Cashback 10% untuk transaksi PPOB pertama Anda. Periode terbatas!</p>
+                </div>
+                <div class="banner-right">
+                    <div class="banner-illustration">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <button class="banner-action">Klaim Promo <i class="fas fa-chevron-right" style="font-size:14px; margin-left:8px;"></i></button>
+                </div>
+            </div>
+
+            <div class="service-grid" id="mainService"></div>
+
+            <div class="section-label">
+                <h3>Layanan Lainnya</h3>
+                <span onclick="alert('Lihat semua layanan')">Lihat Semua</span>
+            </div>
+            <div class="mini-grid" id="otherService"></div>
+
+            <div class="ppob-footer">
+                <button class="btn-riwayat" id="btnRiwayat"><i class="fas fa-clock-rotate-left"></i> Riwayat Transaksi</button>
+                <button class="btn-bayar" id="btnTransaksiBaru">Buat Transaksi Baru</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Transaksi -->
+<div class="modal-overlay" id="modalTransaksi">
+    <div class="modal-box" style="text-align:left;">
+        <h3 style="text-align:center;"><i class="fas fa-bolt"></i> Transaksi Baru</h3>
+        <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-weight:600; margin-bottom:6px; display:block;">Kategori</label>
+            <select id="selKategori" style="width:100%; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px; font-size:14px;">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="pulsa">Pulsa Seluler</option>
+                <option value="data">Paket Data</option>
+                <option value="token">Token Listrik</option>
+                <option value="voucher">Voucher Game/Digital</option>
+                <option value="ewallet">Dompet Digital</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-weight:600; margin-bottom:6px; display:block;">Provider</label>
+            <select id="selProvider" style="width:100%; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px; font-size:14px;">
+                <option value="">-- Pilih Provider --</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-weight:600; margin-bottom:6px; display:block;">Nomor Tujuan</label>
+            <input type="text" id="inpNomor" placeholder="08xxxxxx / ID Pelanggan" style="width:100%; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px; font-size:14px;">
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-weight:600; margin-bottom:8px; display:block;">Nominal</label>
+            <div class="nominal-grid" id="nominalGrid"></div>
+        </div>
+        <button class="btn-bayar" id="btnBayarSekarang" style="width:100%; margin-top:12px; padding:14px; border-radius:12px; font-size:15px;">Bayar Sekarang</button>
+        <div id="pesanError" style="color:#DC2626; font-size:12px; margin-top:8px;"></div>
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Bayar -->
+<div class="modal-overlay" id="modalKonfirmasi">
+    <div class="modal-box">
+        <h3><i class="fas fa-exclamation-triangle" style="color:#F59E0B;"></i> Konfirmasi Pembayaran</h3>
+        <p id="konfirmasiMsg">Anda akan melakukan pembayaran PPOB. Pastikan data sudah benar.</p>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="btnBatalBayar">Batal</button>
+            <button class="btn-success" id="btnKonfirmasiBayar">Bayar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Sukses / Struk -->
+<div class="modal-overlay" id="modalSukses">
+    <div class="modal-box" style="width:420px;">
+        <h3 style="color:#10B981;"><i class="fas fa-check-circle"></i> Transaksi Berhasil!</h3>
+        <div class="struk-detail" id="strukContent"></div>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="btnCetakStruk"><i class="fas fa-print"></i> Cetak</button>
+            <button class="btn-success" id="btnKirimWA"><i class="fab fa-whatsapp"></i> Kirim WA</button>
+        </div>
+        <button class="btn-cancel" id="btnTutupSukses" style="width:100%; margin-top:8px;">Tutup</button>
+    </div>
+</div>
+
+<!-- Modal Top Up -->
+<div class="modal-overlay" id="modalTopUp">
+    <div class="modal-box">
+        <h3><i class="fas fa-plus-circle"></i> Top Up Saldo</h3>
+        <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-weight:600; margin-bottom:6px; display:block;">Nominal (Rp)</label>
+            <input type="number" id="inpTopUp" placeholder="Masukkan nominal" min="10000" step="10000" value="50000" style="width:100%; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px; font-size:14px;">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="btnBatalTopUp">Batal</button>
+            <button class="btn-success" id="btnKonfirmasiTopUp">Top Up</button>
+        </div>
+    </div>
+</div>
+
+<script src="ppob.js"></script>
+</body>
+</html>

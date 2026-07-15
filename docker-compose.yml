@@ -1,0 +1,16 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pos_saas_db
+    environment:
+      POSTGRES_DB: pos_saas
+      POSTGRES_USER: saas_user
+      POSTGRES_PASSWORD: rahasia123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/migrations  
+volumes:
+  pgdata:

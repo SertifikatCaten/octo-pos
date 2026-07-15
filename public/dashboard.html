@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OctoPos - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/octo-style.css">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        .dashboard-main {
+            flex: 1;
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .dashboard-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+        .dashboard-scroll::-webkit-scrollbar { width: 6px; }
+        .dashboard-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+        .greeting-section { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .greeting-title h1 { font-size: 24px; font-weight: 600; color: #1F2937; }
+        .greeting-tools { display: flex; align-items: center; gap: 12px; }
+        .date-picker { background: #F1F5F9; padding: 8px 14px; border-radius: 30px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #1F2937; cursor: pointer; }
+        .btn-primary { background: #1769C6; color: white; border: none; padding: 8px 18px; border-radius: 30px; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+        .btn-primary:hover { opacity: 0.9; }
+
+        /* GRID UTAMA */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            grid-template-rows: auto auto;
+            grid-template-areas:
+                "kiri tengah kanan"
+                "riwayat riwayat kanan";
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto auto;
+                grid-template-areas:
+                    "kiri"
+                    "tengah"
+                    "kanan"
+                    "riwayat";
+            }
+        }
+
+        .col-flex { display: flex; flex-direction: column; gap: 20px; }
+
+        .card { background: white; border-radius: 16px; padding: 16px 20px; border: 1px solid #E5E7EB; box-shadow: 0 2px 8px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-shrink: 0; }
+        .card-title { font-size: 14px; font-weight: 500; color: #1F2937; }
+        .card-subtitle { font-size: 12px; color: #6B7280; }
+        .icon-link { color: #6B7280; cursor: pointer; }
+
+        /* Total Penjualan - ubah background jadi biru utama */
+        .visa-card-wrapper { padding: 0; border: none; }
+        .visa-card { background: #1769C6; border-radius: 16px; padding: 20px; color: white; }
+        .visa-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .visa-title { font-weight: 600; font-size: 16px; }
+        .visa-amount { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+        .visa-footer { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.8; }
+
+        .chart-controls { display: flex; align-items: center; gap: 8px; }
+        .chart-btn { padding: 4px 12px; border: none; border-radius: 20px; font-size: 11px; font-weight: 500; cursor: pointer; background: transparent; color: #6B7280; }
+        .chart-btn.active { background: #1769C6; color: white; }
+
+        .bar-chart {
+            display: flex; align-items: flex-end; justify-content: space-between;
+            gap: 6px; margin-top: 8px; padding: 0 4px;
+            flex: 1; min-height: 100px;
+        }
+        .bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .bar { width: 100%; background: #E5E7EB; border-radius: 4px 4px 0 0; position: relative; transition: 0.2s; min-height: 10px; }
+        .bar.active { background: #1769C6; }
+        .bar-label { font-size: 10px; color: #6B7280; }
+        .bar-container { position: relative; width: 100%; display: flex; justify-content: center; }
+        .indicator-bubble { position: absolute; top: -28px; background: #1769C6; color: white; font-size: 10px; padding: 2px 8px; border-radius: 12px; white-space: nowrap; }
+
+        .balance-amount { font-size: 24px; font-weight: 700; color: #1F2937; margin-bottom: 8px; flex-shrink: 0; }
+        .line-chart-svg { width: 100%; height: auto; flex: 1; min-height: 60px; margin: 8px 0; }
+        .action-row { display: flex; gap: 8px; flex-shrink: 0; }
+        .btn-secondary { flex: 1; padding: 8px; border-radius: 30px; border: none; font-size: 12px; font-weight: 500; cursor: pointer; background: #1769C6; color: white; }
+        .btn-outline { flex: 1; padding: 8px; border-radius: 30px; border: 1px solid #E5E7EB; background: transparent; font-size: 12px; font-weight: 500; cursor: pointer; }
+        .btn-outline:hover { background: #F1F5F9; }
+
+        .revenue-value { font-size: 20px; font-weight: 700; color: #1F2937; display: flex; align-items: center; gap: 8px; }
+
+        .history-table-wrapper { flex: 1; overflow-y: visible; min-height: 0; }
+        .history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .history-table th {
+            text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 600;
+            color: #64748B; border-bottom: 2px solid #E2E8F0; white-space: nowrap;
+            position: sticky; top: 0; background: white;
+        }
+        .history-table td { padding: 10px 8px; color: #1F2937; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
+        .history-table tbody tr:hover { background: #F8FAFC; }
+        .status-success { color: #10B981; font-weight: 600; }
+        .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10B981; margin-right: 6px; }
+
+        .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; padding: 8px 0; }
+        .pagination button {
+            background: #F1F5F9; border: 1px solid #E2E8F0; color: #1F2937;
+            padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: 0.2s;
+        }
+        .pagination button:hover:not(:disabled) { background: #1769C6; color: white; border-color: #1769C6; }
+        .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .pagination span { font-size: 13px; color: #64748B; padding: 0 4px; }
+
+        .avatars-row { display: flex; align-items: center; margin-top: 12px; }
+        .avatar-stack { width: 36px; height: 36px; border-radius: 50%; border: 2px solid white; object-fit: cover; background: #eee; margin-right: -8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px; }
+        .avatar-more { width: 36px; height: 36px; border-radius: 50%; border: 2px solid white; background: #1769C6; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; margin-right: -8px; }
+
+        #riwayatCard { margin-top: 0; }
+
+        /* ========== PAPAN STOK (BACKGROUND BIRU) ========== */
+        #stokCard {
+            background: #1769C6;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(23, 105, 198, 0.2);
+        }
+        #stokCard .card-title { color: white; }
+        #stokCard .card-subtitle { color: rgba(255,255,255,0.8); }
+        #stokCard .icon-link { color: rgba(255,255,255,0.8); }
+
+        .stok-alert-board {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .stok-alert-item {
+            background: rgba(255,255,255,0.95);
+            border-left: 5px solid #1769C6;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .stok-alert-item:hover {
+            background: #ffffff;
+            transform: translateX(2px);
+        }
+        .stok-alert-icon {
+            width: 36px;
+            height: 36px;
+            background: #1769C6;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .stok-alert-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stok-alert-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: #1F2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+        .stok-alert-desc {
+            font-size: 11px;
+            color: #6B7280;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+        .stok-alert-badge {
+            background: #D0E3FF;
+            color: #0A4A8A;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        .stok-safe-message {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            padding: 8px 0;
+        }
+        .stok-safe-message i { font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- SIDEBAR MODERN (SAMA DENGAN KASIR) -->
+    <nav class="sidebar-modern" id="sidebar">
+        <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+        </button>
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-text">O</span>
+            <span class="sidebar-logo-full">OctoPos</span>
+        </div>
+        <div class="nav-list">
+            <a href="/dashboard.html" class="nav-item active"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+            <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+            <a href="/produk.html" class="nav-item"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+            <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+            <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+            <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+            <a href="/meja.html" class="nav-item"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+            <a href="/pelanggan.html" class="nav-item"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+            <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+            <a href="/pembelian.html" class="nav-item "><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+            <a href="/stokopname.html" class="nav-item"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+            <a href="/ppob.html" class="nav-item"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+            <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+        </div>
+        <div class="sidebar-bottom">
+            <button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="dashboard-scroll">
+            <section class="greeting-section">
+                <div class="greeting-title"><h1>Welcome, <span id="namaToko">User</span></h1></div>
+                <div class="greeting-tools">
+                    <div class="date-picker"><i class="fas fa-calendar-alt" style="color:#1769C6;"></i> <span id="todayDate">-</span></div>
+                    <button class="btn-primary" id="refreshDashboard"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <!-- Kolom Kiri -->
+                <div class="col-flex" style="grid-area: kiri;">
+                    <div class="card visa-card-wrapper">
+                        <div class="visa-card">
+                            <div class="visa-header"><div><div class="visa-title">Total Penjualan</div><div style="font-size:11px;opacity:0.7;">Hari Ini</div></div><i class="fas fa-chart-line" style="font-size:20px;"></i></div>
+                            <div class="visa-amount" id="totalPenjualanHariIni">Rp 0</div>
+                            <div class="visa-footer"><span id="totalTransaksiHariIni">0 Transaksi</span><span>OctoPos</span></div>
+                        </div>
+                    </div>
+                    <div class="card" id="rataCard">
+                        <div class="card-header"><div><div class="card-title">Rata‑rata Transaksi</div><div class="card-subtitle">Hari ini</div></div><i class="fas fa-arrow-up icon-link"></i></div>
+                        <div class="revenue-value" id="rataTransaksi">Rp 0</div>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah -->
+                <div class="col-flex" style="grid-area: tengah;">
+                    <div class="card" id="orderActivityCard">
+                        <div class="card-header">
+                            <div><div class="card-title">Aktivitas Order</div><div class="card-subtitle">Total orders overview</div></div>
+                            <div class="chart-controls">
+                                <button class="chart-btn" data-period="monthly">Monthly</button>
+                                <button class="chart-btn active" data-period="annually">Annually</button>
+                            </div>
+                        </div>
+                        <div class="bar-chart" id="orderBarChart"></div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan -->
+                <div class="col-flex" style="grid-area: kanan;">
+                    <div class="card" id="ikhtisarCard">
+                        <div class="card-header"><div><div class="card-title">Ikhtisar Harian</div><div class="card-subtitle">Saldo Penjualan</div></div><i class="fas fa-chart-simple icon-link"></i></div>
+                        <div class="balance-amount" id="totalPenjualanBulanIni">Rp 0</div>
+                        <svg class="line-chart-svg" id="dailyLineChart" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+                        <div class="action-row">
+                            <button class="btn-secondary"><i class="fas fa-file-export"></i> Export</button>
+                            <button class="btn-outline"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+                    <div class="card" id="diskonCard">
+                        <div class="card-header"><div><div class="card-title">Total Diskon</div><div class="card-subtitle">Hari Ini</div></div><i class="fas fa-tags icon-link"></i></div>
+                        <div class="credit-value" id="totalDiskonHariIni">Rp 0</div>
+                    </div>
+                    <div class="card" id="staffCard">
+                        <div class="card-header"><div><div class="card-title">Staff Teratas</div><div class="card-subtitle">Penjualan Tertinggi</div></div><i class="fas fa-users icon-link"></i></div>
+                        <div class="avatars-row" id="topStaffRow"><span style="color:#9CA3AF;">Memuat...</span></div>
+                    </div>
+                    <!-- Kartu Papan Informasi Stok (Background Biru) -->
+                    <div class="card" id="stokCard">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Papan Stok</div>
+                                <div class="card-subtitle">Produk dengan stok menipis</div>
+                            </div>
+                            <i class="fas fa-clipboard-list icon-link"></i>
+                        </div>
+                        <div id="stokAlertBoard" class="stok-alert-board">
+                            <span style="color:rgba(255,255,255,0.8); font-size:13px;">Memuat...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris Kedua: Riwayat Transaksi (kiri + tengah) -->
+                <div class="card" id="riwayatCard" style="grid-area: riwayat;">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Riwayat Transaksi</div>
+                            <div class="card-subtitle" id="riwayatInfo">Memuat...</div>
+                        </div>
+                        <i class="fas fa-list icon-link"></i>
+                    </div>
+                    <div class="history-table-wrapper">
+                        <table class="history-table" id="orderHistoryTable">
+                            <thead><tr><th>ID</th><th>Waktu</th><th>Metode</th><th>Total</th><th>Status</th></tr></thead>
+                            <tbody id="orderHistoryBody"><tr><td colspan="5" style="text-align:center;color:#9CA3AF;">Memuat...</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

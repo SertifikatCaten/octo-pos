@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OctoPos - Manajemen Meja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/octo-style.css">
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    body { background:#E5E7EB; margin:0; height:100vh; display:flex; }
+    .meja-wrapper { display:flex; width:100%; height:100vh; padding:6px; gap:6px; box-sizing:border-box; }
+    .meja-main { flex:1; background:#fff; border-radius:14px; padding:28px 32px; overflow-y:auto; box-shadow:0 4px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column; }
+    .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+    .page-title { font-size:26px; font-weight:800; color:#1F2937; display:flex; align-items:center; gap:12px; }
+    .page-title i { color:#1769C6; }
+    .btn-primary {
+      background:#1769C6; color:#fff; border:none; padding:10px 20px; border-radius:10px;
+      font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; font-size:14px;
+      transition:0.2s; box-shadow:0 4px 12px rgba(23,105,198,0.3);
+    }
+    .btn-primary:hover { background:#0e5aa7; transform:translateY(-1px); }
+
+    .meja-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:16px; }
+    .meja-card {
+      background:#fff; border:2px solid #E2E8F0; border-radius:20px; padding:24px 16px;
+      text-align:center; cursor:pointer; transition: all 0.25s; box-shadow:0 2px 8px rgba(0,0,0,0.02);
+      display:flex; flex-direction:column; align-items:center; gap:12px; position:relative;
+    }
+    .meja-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,0.08); }
+    .meja-card.kosong { border-color:#10B981; background:#F0FDF4; }
+    .meja-card.terisi { border-color:#F59E0B; background:#FFFBEB; }
+    .meja-card.menunggu { border-color:#DC2626; background:#FEF2F2; }
+    .meja-card i { font-size:32px; }
+    .meja-card .meja-nomor { font-weight:800; font-size:24px; line-height:1; }
+    .meja-card .meja-status {
+      font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:0.5px;
+      background:rgba(0,0,0,0.05); padding:4px 12px; border-radius:20px;
+    }
+    .meja-card .meja-kapasitas { font-size:12px; color:#64748B; margin-top:-4px; }
+    .meja-card .meja-pelanggan { font-size:11px; color:#475569; margin-top:-4px; font-weight:500; }
+    .kosong i, .kosong .meja-status { color:#10B981; }
+    .terisi i, .terisi .meja-status { color:#F59E0B; }
+    .menunggu i, .menunggu .meja-status { color:#DC2626; }
+
+    /* Modal */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.4); display:none;
+      align-items:center; justify-content:center; z-index:9999;
+    }
+    .modal-overlay.active { display:flex; }
+    .modal-box {
+      background:#fff; border-radius:24px; padding:32px; width:420px; max-width:95%;
+      box-shadow:0 20px 40px rgba(0,0,0,0.2); max-height:90vh; overflow-y:auto;
+    }
+    .modal-box h2 { margin-bottom:16px; font-size:20px; font-weight:700; color:#1E293B; }
+    .detail-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #F1F5F9; }
+    .detail-label { font-weight:600; font-size:14px; color:#64748B; }
+    .detail-value { font-weight:700; font-size:14px; color:#1F2937; }
+    .badge-status {
+      display:inline-block; padding:4px 14px; border-radius:20px; font-size:13px; font-weight:600;
+    }
+    .badge-kosong { background:#D1FAE5; color:#065F46; }
+    .badge-terisi { background:#FEF3C7; color:#92400E; }
+    .badge-menunggu { background:#FEE2E2; color:#991B1B; }
+
+    .btn-group { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+    .btn {
+      padding:10px 18px; border-radius:10px; font-weight:600; font-size:14px; border:none; cursor:pointer;
+      transition:0.2s; display:flex; align-items:center; gap:6px;
+    }
+    .btn-primary { background:#1769C6; color:white; }
+    .btn-primary:hover { background:#0e5aa7; }
+    .btn-warning { background:#F59E0B; color:white; }
+    .btn-warning:hover { background:#D97706; }
+    .btn-danger { background:#DC2626; color:white; }
+    .btn-danger:hover { background:#B91C1C; }
+    .btn-outline { background:transparent; border:1px solid #CBD5E1; color:#1F2937; }
+    .btn-outline:hover { background:#F8FAFC; }
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#475569; }
+    .form-group input, .form-group textarea, .form-group select {
+      width:100%; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;
+      font-family:'Montserrat',sans-serif; font-size:14px; outline:none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#1769C6; }
+    .btn-simpan { background:#1769C6; color:#fff; border:none; padding:12px; border-radius:10px; width:100%; font-weight:600; cursor:pointer; font-size:14px; }
+    .btn-simpan:hover { background:#0e5aa7; }
+    .btn-cancel { background:#F1F5F9; color:#1F2937; border:none; padding:12px; border-radius:10px; width:100%; margin-top:8px; font-weight:600; cursor:pointer; }
+  </style>
+</head>
+<body>
+<div class="meja-wrapper">
+  <nav class="sidebar-modern" id="sidebar">
+    <button class="toggle-sidebar-btn" id="toggleSidebarBtn">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+    </button>
+    <div class="sidebar-logo"><span class="sidebar-logo-text">O</span><span class="sidebar-logo-full">OctoPos</span></div>
+    <div class="nav-list">
+      <a href="/dashboard.html" class="nav-item"><i class="fas fa-house"></i><span class="label">Dashboard</span></a>
+      <a href="/kasir.html" class="nav-item"><i class="fas fa-cart-shopping"></i><span class="label">Transaksi</span></a>
+      <a href="/produk.html" class="nav-item"><i class="fas fa-box-open"></i><span class="label">Stok Barang</span></a>
+      <a href="/laporan.html" class="nav-item"><i class="fas fa-chart-line"></i><span class="label">Laporan</span></a>
+      <a href="/users.html" class="nav-item"><i class="fas fa-user-group"></i><span class="label">Pengguna</span></a>
+      <a href="/shift.html" class="nav-item"><i class="fas fa-clock"></i><span class="label">Shift</span></a>
+      <a href="/meja.html" class="nav-item active"><i class="fas fa-chair"></i><span class="label">Meja</span></a>
+      <a href="/pelanggan.html" class="nav-item"><i class="fas fa-users"></i><span class="label">Pelanggan</span></a>
+      <a href="/pemasok.html" class="nav-item"><i class="fas fa-truck"></i><span class="label">Pemasok</span></a>
+      <a href="/pembelian.html" class="nav-item"><i class="fas fa-cart-arrow-down"></i><span class="label">Pembelian</span></a>
+      <a href="/stokopname.html" class="nav-item"><i class="fas fa-clipboard-check"></i><span class="label">Stok Opname</span></a>
+      <a href="/ppob.html" class="nav-item"><i class="fas fa-bolt"></i><span class="label">PPOB</span></a>
+      <a href="/keuangan.html" class="nav-item"><i class="fas fa-coins"></i><span class="label">Keuangan</span></a>
+    </div>
+    <div class="sidebar-bottom"><button class="logout-btn" id="logoutSidebar"><i class="fas fa-arrow-right-from-bracket"></i><span class="label">Keluar</span></button></div>
+  </nav>
+
+  <main class="meja-main">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-chair"></i> Manajemen Meja</div>
+      <button class="btn-primary" id="btnTambahMeja"><i class="fas fa-plus"></i> Tambah Meja</button>
+    </div>
+    <div class="meja-grid" id="mejaGrid"></div>
+  </main>
+</div>
+
+<!-- Modal Detail Meja -->
+<div class="modal-overlay" id="modalDetailMeja">
+  <div class="modal-box">
+    <h2 id="detailTitle">Detail Meja</h2>
+    <div id="detailContent"></div>
+    <div class="btn-group" id="detailActions"></div>
+    <button class="btn btn-outline" id="btnTutupDetail" style="margin-top:16px;width:100%;">Tutup</button>
+  </div>
+</div>
+
+<!-- Modal Tambah Meja -->
+<div class="modal-overlay" id="modalTambahMeja">
+  <div class="modal-box">
+    <h2><i class="fas fa-plus-circle"></i> Tambah Meja Baru</h2>
+    <div class="form-group">
+      <label>Nomor Meja</label>
+      <input type="number" id="inpNomorMejaBaru" placeholder="Contoh: 11" min="1" required>
+    </div>
+    <div class="form-group">
+      <label>Kapasitas (orang)</label>
+      <input type="number" id="inpKapasitasBaru" value="4" min="1" required>
+    </div>
+    <div class="form-group">
+      <label>Catatan (opsional)</label>
+      <textarea id="inpCatatanBaru" rows="2" placeholder="Tambahkan catatan..."></textarea>
+    </div>
+    <button class="btn-simpan" id="btnSimpanMejaBaru">Simpan</button>
+    <button class="btn-cancel" id="btnBatalTambahMeja">Batal</button>
+  </div>
+</div>
+
+<script src="meja.js"></script>
+</body>
+</html>
